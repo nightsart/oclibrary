@@ -105,7 +105,7 @@ function filterCharacters() {
         // each element of the array is logically ANDed
         // each subarray is logically ORed
         // [["Human"], ["Male"], ["Runes"]] => Human AND Male AND Runes
-        // [["Human", "NonH"], ["Female"], ["LSE", "LSH"]] => (Human or NonH) AND Female AND (LSE or LSH)
+        // [["Human", "NonH"], ["Fem"], ["wand", "rest"]] => (Human or NonH) AND Female AND (LSE or LSH)
         let categoryGroups = pressedButtons.map(button => button.dataset.category.split(";"));
         filteredCharacters = characters.filter(character => categoryGroups.every(group => group.some(category => character.categories.includes(category))));
     }
@@ -396,25 +396,25 @@ if (charactersContainer && searchInput && filterButtons.length > 0) {
                 document.querySelectorAll('.filters button.pressed[data-story="Runes"]').forEach(button => button.classList.remove('pressed'));
             }
 
-            if (button.dataset.category == "LSH") {
-                document.querySelectorAll('.filters button.pressed[data-category="LSE"]').forEach(button => button.classList.remove('pressed'));
+            if (button.dataset.category == "rest") {
+                document.querySelectorAll('.filters button.pressed[data-category="wand"]').forEach(button => button.classList.remove('pressed'));
             }
-            if (button.dataset.category == "LSE") {
-                document.querySelectorAll('.filters button.pressed[data-category="LSH"]').forEach(button => button.classList.remove('pressed'));
+            if (button.dataset.category == "wand") {
+                document.querySelectorAll('.filters button.pressed[data-category="rest"]').forEach(button => button.classList.remove('pressed'));
             }
 
-            if (button.dataset.owner == "Nights") {
+            if (button.dataset.owner == "Mys") {
                 document.querySelectorAll('.filters button.pressed[data-owner="Djs"]').forEach(button => button.classList.remove('pressed'));
             }
             if (button.dataset.owner == "Djs") {
-                document.querySelectorAll('.filters button.pressed[data-owner="Nights"]').forEach(button => button.classList.remove('pressed'));
+                document.querySelectorAll('.filters button.pressed[data-owner="Mys"]').forEach(button => button.classList.remove('pressed'));
             }
 
-            if (button.dataset.gender == "Female") {
+            if (button.dataset.gender == "Fem") {
                 document.querySelectorAll('.filters button.pressed[data-gender="Male"]').forEach(button => button.classList.remove('pressed'));
             }
             if (button.dataset.gender == "Male") {
-                document.querySelectorAll('.filters button.pressed[data-gender="Female"]').forEach(button => button.classList.remove('pressed'));
+                document.querySelectorAll('.filters button.pressed[data-gender="Fem"]').forEach(button => button.classList.remove('pressed'));
             }
 
             filterCharacters();
