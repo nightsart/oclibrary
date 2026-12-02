@@ -425,7 +425,7 @@ if (charactersContainer && searchInput && filterButtons.length > 0) {
         filterCharacters();
     });
 
-    displayCharacters(characters);
+    filterCharacters();
     window.addEventListener('resize', check_sidebar_resize);
     check_sidebar_resize();
 }
