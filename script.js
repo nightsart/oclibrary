@@ -224,6 +224,63 @@ function displayBirthdaysGrouped() {
     initializePopovers();
 }
 
+function buildWanderingCharacterFragment(character) {
+    const detailsId = `wandering-character-details-${character.index}`;
+    const formattedText = escapeHtml(character.text)
+        .replace(/&lt;br\s*\/?&gt;/gi, "<br>")
+        .replace(/\r\n?|\n/g, "<br>");
+    return `
+    <article class="character wandering-character-card">
+        <button type="button" class="wandering-character-toggle"
+                aria-expanded="false" aria-controls="${detailsId}">
+            <img src="${escapeHtml(character.imageURL)}" alt="">
+            <span>${escapeHtml(character.name)}</span>
+        </button>
+        <div class="wandering-character-details" id="${detailsId}" aria-hidden="true">
+            <div class="wandering-character-details-inner"><p>${formattedText}</p></div>
+        </div>
+    </article>`;
+}
+
+function displayWanderingCharacters() {
+    const container = document.getElementById("wanderingCharacters");
+    if (!container) {
+        return;
+    }
+
+    const dataElement = document.getElementById("wanderingCharacterData");
+    if (!dataElement) {
+        return;
+    }
+
+    const wanderingCharacters = JSON.parse(dataElement.textContent).map((entry, index) => {
+        const imageSource = characters.find(character => character.name === entry.imageKey);
+        if (!imageSource) {
+            throw new Error(`No image source found for wandering character: ${entry.imageKey}`);
+        }
+
+        return {
+            index,
+            imageURL: imageSource.imageURL,
+            name: entry.name,
+            text: entry.text,
+        };
+    });
+    container.innerHTML = wanderingCharacters.map(buildWanderingCharacterFragment).join("");
+    container.addEventListener("click", event => {
+        const toggle = event.target.closest(".wandering-character-toggle");
+        if (!toggle || !container.contains(toggle)) {
+            return;
+        }
+
+        const isExpanded = toggle.getAttribute("aria-expanded") === "true";
+        toggle.setAttribute("aria-expanded", String(!isExpanded));
+        const details = document.getElementById(toggle.getAttribute("aria-controls"));
+        details.setAttribute("aria-hidden", String(isExpanded));
+        toggle.closest(".wandering-character-card").classList.toggle("is-expanded", !isExpanded);
+    });
+}
+
 function formatGalleryLabel(imagePath) {
     const fileName = imagePath.split('/').pop() || imagePath;
     const decodedName = decodeURIComponent(fileName).replace(/\.webp$/i, '');
@@ -348,6 +405,7 @@ function w3_open() {
     sidebar.dataset.closedAt = -1;
     sidebar.classList.remove("fade-out");
     sidebar.classList.add("fade-in");
+    updateSidebarToggle(true);
 }
 
 function w3_close() {
@@ -356,6 +414,27 @@ function w3_close() {
     sidebar.dataset.openedAt = -1;
     sidebar.classList.remove("fade-in");
     sidebar.classList.add("fade-out");
+    updateSidebarToggle(false);
+}
+
+function w3_toggle() {
+    var sidebar = document.getElementById("mySidebar");
+    if (sidebar.classList.contains("fade-out")) {
+        w3_open();
+    } else {
+        w3_close();
+    }
+}
+
+function updateSidebarToggle(isOpen) {
+    var toggle = document.getElementById("sidebarToggle");
+    if (!toggle) {
+        return;
+    }
+
+    toggle.textContent = isOpen ? "\u2715" : "\u2630";
+    toggle.setAttribute("aria-label", isOpen ? "Close menu" : "Open menu");
+    toggle.setAttribute("aria-expanded", String(isOpen));
 }
 
 function check_sidebar_resize() {
@@ -364,16 +443,29 @@ function check_sidebar_resize() {
         return;
     }
 
-    var isVisible = document.getElementById("mySidebar").checkVisibility({
-        visibilityProperty: true,
-    });
     var closedAt = Number(sidebar.dataset.closedAt);
     var openedAt = Number(sidebar.dataset.openedAt);
-    if (window.innerWidth < sidebarThreshold && isVisible && openedAt >= sidebarThreshold) {
+    if (Number.isNaN(closedAt) && Number.isNaN(openedAt)) {
+        if (window.innerWidth < sidebarThreshold) {
+            w3_close();
+        } else {
+            sidebar.dataset.openedAt = window.innerWidth;
+            sidebar.dataset.closedAt = -1;
+        }
+    } else if (window.innerWidth < sidebarThreshold && openedAt >= sidebarThreshold) {
         w3_close();
-    } else if (window.innerWidth >= sidebarThreshold && !isVisible && closedAt < sidebarThreshold) {
+    } else if (window.innerWidth >= sidebarThreshold && closedAt < sidebarThreshold) {
         w3_open();
     }
+}
+
+if (document.getElementById("mySidebar")) {
+    if (window.innerWidth < sidebarThreshold) {
+        w3_close();
+    } else {
+        w3_open();
+    }
+    window.addEventListener('resize', check_sidebar_resize);
 }
 
 if (charactersContainer && searchInput && filterButtons.length > 0) {
@@ -426,8 +518,6 @@ if (charactersContainer && searchInput && filterButtons.length > 0) {
     });
 
     filterCharacters();
-    window.addEventListener('resize', check_sidebar_resize);
-    check_sidebar_resize();
 }
 
 displayGalleryImages();
@@ -473,4 +563,5 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     displayBirthdaysGrouped();
+    displayWanderingCharacters();
 });

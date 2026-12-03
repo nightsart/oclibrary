@@ -118,25 +118,6 @@ p {
     cursor:pointer
 }
 
-.w3-close {
-    font-size: 0.75em;
-    max-height: 16.8px;
-    width: 80px;
-    border-radius: 10px;
-    border: none;
-    background-color: #726b6b83;
-    outline: none;
-    margin-bottom: 10px;
-    margin-top: 20px
-}
-
-.w3-close:hover {
-    background-color: #726b6bba;
-    color: #ccc;
-    cursor: pointer;
-    transition-duration: 0.3s;
-}
-
 .w3-open {
     font-size: 1em;
     color: #ccc;

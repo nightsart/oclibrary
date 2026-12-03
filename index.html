@@ -12,11 +12,10 @@
 </head>
 
 <body>
-    <button class="w3-button w3-open" onclick="w3_open()">&#9776;</button>
+    <button type="button" class="w3-button w3-open" id="sidebarToggle" aria-controls="mySidebar" aria-expanded="false" aria-label="Open menu" onclick="w3_toggle()">&#9776;</button>
     <div class="w3-sidebar w3-bar-block w3-collapse w3-card w3-animate-left" style="width:200px;" id="mySidebar"> 
-        <button class="w3-bar-item w3-button w3-close w3-large w3-hide-large" onclick="w3_close()">Close &times;</button>
             <div class="filters">
-                <div style="width: 80px;">
+                <div style="width: 80px; margin-top:20px;">
                     <input type="text" id="searchCharacter" placeholder="Search">
                     <button style="width: 37px;" data-category="all" data-type="reset">All</button>
                     <button style="border:none; width: 37px;" data-category="Pin" data-type="filter">Pin</button>
@@ -40,6 +39,9 @@
                     </div> -->
                     <div style="width: 100px;" class="pages">
                         <a href="./lore-restless.html"><button style="background-color: rgba(155, 85, 172, 0.459); text-align: left; padding-left:5px; margin-top:30px; border:none;" data-category="" data-type="page">✦ ℓore</button></a>
+                    </div>
+                    <div style="width: 100px;" class="pages">
+                        <a href="./lore-wandering.html"><button style="background-color: rgba(155, 85, 172, 0.459); text-align: left; padding-left:5px; border:none;" data-category="" data-type="page">✿ ℓore</button></a>
                     </div>
                     <div style="width: 100px;" class="pages">
                         <a href="./birthdays.html"><button style="border:none;" data-category="" data-type="page">Birthdays</button></a>
