@@ -139,6 +139,8 @@ body {
     width: 400px;
     box-sizing: border-box;
     color: #ccc;
+    background: rgba(8, 8, 8, 0.666);
+    border:transparent;
 }
 
 .wandering-character-toggle {

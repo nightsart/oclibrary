@@ -135,7 +135,7 @@ function getBirthdayGroups() {
     const groupedByMonth = new Map(monthOrder.map(month => [month, new Map()]));
     const unknownBirthdays = [];
 
-    characters.forEach(character => {
+    characters.filter(character => !character.categories.includes("wand") && !character.categories.includes("rest")).forEach(character => {
         const day = Number(character.bDay);
         const hasKnownMonth = monthOrder.includes(character.bMonth);
         const hasKnownDay = Number.isFinite(day);
@@ -488,6 +488,12 @@ if (charactersContainer && searchInput && filterButtons.length > 0) {
                 document.querySelectorAll('.filters button.pressed[data-story="Runes"]').forEach(button => button.classList.remove('pressed'));
             }
 
+            if (button.dataset.story == "Runes" && button.dataset.category != "Kids") {
+                document.querySelectorAll('.filters button.pressed[data-category="Kids"]').forEach(button => button.classList.remove('pressed'));
+            }if (button.dataset.category == "Kids") {
+                document.querySelectorAll('.filters button.pressed[data-story="Runes"]:not([data-category="Kids"])').forEach(button => button.classList.remove('pressed'));
+            }
+            
             if (button.dataset.category == "rest") {
                 document.querySelectorAll('.filters button.pressed[data-category="wand"]').forEach(button => button.classList.remove('pressed'));
             }
